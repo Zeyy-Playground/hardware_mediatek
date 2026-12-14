@@ -44,12 +44,18 @@ PRODUCT_PACKAGES += \
 endif
 endif
 
-ifneq ($(call math_gt_or_eq,$(BOARD_SHIPPING_API_LEVEL),34),)
+# This is a product makefile, so it is evaluated before board_config.mk has
+# been read and BOARD_SHIPPING_API_LEVEL is not available yet. Use the
+# product shipping API level instead, defaulting to 0 when it is not set so
+# that math_gt_or_eq() does not abort the build with "Argument missing.".
+MSSI_SHIPPING_API_LEVEL := $(or $(PRODUCT_SHIPPING_API_LEVEL),0)
+
+ifneq ($(call math_gt_or_eq,$(MSSI_SHIPPING_API_LEVEL),34),)
 PRODUCT_PACKAGES += \
     MssiWifiQoSOverlay
 endif
 
-ifneq ($(call math_gt_or_eq,$(BOARD_SHIPPING_API_LEVEL),202504),)
+ifneq ($(call math_gt_or_eq,$(MSSI_SHIPPING_API_LEVEL),36),)
 PRODUCT_PACKAGES += \
     MssiWifiCountryOverlay \
     MssiWifiOweOverlay
